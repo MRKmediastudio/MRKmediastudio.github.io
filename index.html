@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MRK Media Studio</title>
+<meta name="description" content="Games, apps and tools built with AI, and the videos that show how. Links from MRK Media Studio.">
+<meta name="theme-color" content="#16131F">
+<link rel="icon" type="image/png" href="assets/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:title" content="MRK Media Studio">
+<meta property="og:description" content="Games, apps and tools built with AI.">
+<meta property="og:image" content="https://mrkmediastudio.github.io/assets/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+/* One column of link cards under a small profile header. Dark studio look in both themes. */
+:root{--bg:#16131F;--bg2:#221C30;--card:#ffffff10;--card-h:#ffffff1c;--line:#ffffff22;--fg:#F4F0FA;--muted:#B7AEC8;--accent:#FFB547;--accent2:#5FD4C0;
+  --f-display:"Rubik",system-ui,"Segoe UI",sans-serif;--f-body:"Nunito",system-ui,"Segoe UI",sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:var(--fg);font:600 16px/1.5 var(--f-body);
+  background:radial-gradient(120% 70% at 50% -10%,#3A2A55 0%,transparent 60%),radial-gradient(80% 50% at 100% 100%,#123B38 0%,transparent 60%),var(--bg);
+  padding:max(28px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:520px;margin:0 auto;display:grid;gap:14px}
+.profile{text-align:center;display:grid;justify-items:center;gap:6px;margin-bottom:10px}
+.avatar{width:108px;height:108px;border-radius:50%;object-fit:cover;border:3px solid var(--accent);box-shadow:0 0 0 6px #ffb54722}
+h1{font:800 1.75rem/1.1 var(--f-display);margin:8px 0 0;letter-spacing:-.01em}
+.tag{margin:0;color:var(--muted);max-width:36ch;text-wrap:balance}
+.section{font:800 .75rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:10px 4px 0}
+.link{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;background:var(--card);border:1.5px solid var(--line);color:inherit;text-decoration:none;transition:background .15s,transform .15s,border-color .15s;min-height:72px}
+a.link:hover,a.link:focus-visible{background:var(--card-h);transform:translateY(-2px);border-color:var(--accent);outline:none}
+.ico{width:46px;height:46px;border-radius:13px;flex:none;display:grid;place-items:center;font-size:1.4rem;background:#ffffff14;overflow:hidden}
+.ico img{width:100%;height:100%;object-fit:cover}
+.txt{min-width:0;flex:1}.txt b{display:block;font:800 1.05rem/1.25 var(--f-display)}.txt span{color:var(--muted);font-size:.92rem}
+.go{color:var(--accent);font-weight:800;flex:none}
+.link.soon{opacity:.55;border-style:dashed}.link.soon .go{color:var(--muted);font:800 .72rem var(--f-display);letter-spacing:.08em;text-transform:uppercase}
+footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="profile">
+    <img class="avatar" src="assets/avatar.webp" alt="MRK Media Studio avatar" width="108" height="108">
+    <h1>MRK Media Studio</h1>
+    <p class="tag">I build games, apps and tools with AI, then show you exactly how.</p>
+  </header>
+  <div id="links"></div>
+  <footer>© MRK Media Studio</footer>
+</main>
+<script>
+/* Edit this list to add or change links. status:"soon" shows a greyed card with no link. */
+const LINKS=[
+  {section:"Play"},
+  {title:"Gogosik Games",sub:"Free puzzle games for kids. Install as an app.",url:"https://mrkmediastudio.github.io/gogosik-games/",img:"assets/gogosik-icon.png"},
+  {section:"Learn & build"},
+  {title:"Build it with Claude",sub:"Step-by-step builds of real apps",emoji:"🛠️",status:"soon"},
+  {title:"I tested this AI tool",sub:"Honest tests, what's worth your time",emoji:"🧪",status:"soon"},
+  {section:"Follow"},
+  {title:"Instagram",sub:"@mrkmediastudio",url:"https://www.instagram.com/mrkmediastudio/",emoji:"📸"}
+];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+document.getElementById('links').outerHTML=LINKS.map(l=>{
+  if(l.section)return `<p class="section">${esc(l.section)}</p>`;
+  const ico=l.img?`<span class="ico"><img src="${esc(l.img)}" alt=""></span>`:`<span class="ico" aria-hidden="true">${l.emoji||'🔗'}</span>`;
+  const body=`${ico}<span class="txt"><b>${esc(l.title)}</b><span>${esc(l.sub||'')}</span></span>`;
+  return l.status==='soon'?`<div class="link soon">${body}<span class="go">Soon</span></div>`
+    :`<a class="link" href="${esc(l.url)}" rel="noopener">${body}<span class="go" aria-hidden="true">→</span></a>`;
+}).join('');
+</script>
+</body>
+</html>
